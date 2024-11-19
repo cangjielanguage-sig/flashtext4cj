@@ -1,0 +1,14 @@
+[dependencies]
+
+[package]
+  cjc-version = "0.56.4"
+  compile-option = ""
+  description = "flashtext for cangjie"
+  link-option = ""
+  name = "flashtext4cj"
+  output-type = "static"
+  override-compile-option = ""
+  src-dir = ""
+  target-dir = ""
+  version = "0.1.0"
+  package-configuration = {}

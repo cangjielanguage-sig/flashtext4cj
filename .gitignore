@@ -1,0 +1,11 @@
+.cache/
+.vscode/
+target/
+cjpm.lock
+.idea/
+*.macrocall
+output/
+*.gcno
+*.gcda
+cangjie0.56
+index.html
