@@ -27,9 +27,9 @@ public class TrieTest {
     public func testTrieCollect() {
         var words: ArrayList<String> = ArrayList<String>();
         var result: ArrayList<String> = ArrayList<String>();
-        result.append("banana");
-        result.append("orange");
-        result.append("apple");
+        result.add("banana");
+        result.add("orange");
+        result.add("apple");
         var trie = Trie();
         trie.insert("banana", "fruit");
         trie.insert("orange", "fruit");
@@ -43,7 +43,7 @@ public class TrieTest {
         var trie = Trie();
         trie.insert("apple", "fruit");
         var result: ArrayList<String> = ArrayList<String>();
-        result.append("fruit");
+        result.add("fruit");
         @Expect(trie.contain("apple"), true)
         @Expect(trie.getcleanword("apple"), result)
     }
@@ -62,8 +62,8 @@ public class TrieTest {
         @Expect(trie.contain("orange"), true)
         @Expect(trie.length(), 2)
         words = trie.collectWords(trie.root)
-        result.append("banana");
-        result.append("orange");
+        result.add("banana");
+        result.add("orange");
         @Expect(words,result)
     }
 }

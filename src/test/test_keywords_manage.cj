@@ -20,8 +20,8 @@ public class KeywordManageTest {
     public func testAddMultipleKeywords() {
         var keywordProcessor = KeywordProcessor();
         var keywords: ArrayList<String> = ArrayList<String>();
-        keywords.append("swift");
-        keywords.append("kotlin");
+        keywords.add("swift");
+        keywords.add("kotlin");
         keywordProcessor.addKeyword(keywords);
         @Expect(keywordProcessor.length(), 2)
         @Expect(keywordProcessor.getAllKeywords().contains("swift"), true)
@@ -44,8 +44,8 @@ public class KeywordManageTest {
         keywordProcessor.addKeyword("typescript");
         @Expect(keywordProcessor.length(), 2)
         var keywordsToRemove: ArrayList<String> = ArrayList<String>();
-        keywordsToRemove.append("javascript");
-        keywordsToRemove.append("typescript");
+        keywordsToRemove.add("javascript");
+        keywordsToRemove.add("typescript");
         keywordProcessor.removeKeyword(keywordsToRemove);
         @Expect(keywordProcessor.length(), 0)
     }

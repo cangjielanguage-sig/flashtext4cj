@@ -21,24 +21,30 @@ public class Trie {
     public func insert(word: String, cleanword: String): Bool {
         var node = root
         for (ch in word.toRuneArray()) {
-            node.children.putIfAbsent(ch, TrieNode())
+            if (!node.children.contains(ch)) {
+                node.children.add(ch, TrieNode())
+            }
             node = node.children[ch]
         }
         len++
         node.isEndOfWord = true
-        node.cleanWord.append(cleanword)
+        node.cleanWord.add(cleanword)
         return true
     }
 
     public func insert(word: String, cleanwords: ArrayList<String>): Bool {
         var node = root
         for (ch in word.toRuneArray()) {
-            node.children.putIfAbsent(ch, TrieNode())
+            if (!node.children.contains(ch)) {
+                node.children.add(ch, TrieNode())
+            }
             node = node.children[ch]
         }
         len++;
         node.isEndOfWord = true
-        node.cleanWord.appendAll(cleanwords)
+        for (w in cleanwords) {
+            node.cleanWord.add(w)
+        }
         return true
     }
 
@@ -64,9 +70,9 @@ public class Trie {
             var builder = StringBuilder(node.wordTillNow)
             builder.append(key.toString())
             value.wordTillNow = builder.toString()
-            node.children.put(key, value)
+            node.children.add(key, value)
             if (value.isEndOfWord) {
-                words.append(value.wordTillNow)
+                words.add(value.wordTillNow)
             }
             result = collect(value, result)
         }

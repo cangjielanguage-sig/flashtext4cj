@@ -3,7 +3,6 @@ package flashtext4cj.test
 import flashtext4cj.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.collection.*
 
 @Test
 public class FuzzTest {

@@ -24,8 +24,8 @@ public class ExtractTest {
     public func testMultipleKeywords() {
         var keywordProcessor = KeywordProcessor(caseSensitive :true);
         var keyword_list: ArrayList<String> = ArrayList<String>();
-        keyword_list.append("fruit01");
-        keyword_list.append("fruit02");
+        keyword_list.add("fruit01");
+        keyword_list.add("fruit02");
         keywordProcessor.addKeyword("banana", "banana_fruit");
         keywordProcessor.addKeyword("banana", "yellow_fruit");
         keywordProcessor.addKeyword("apple", keyword_list);

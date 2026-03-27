@@ -21,7 +21,7 @@ public class KeywordProcessor {
     }
 
     public func addNonWordBoundary(nonWordBoundary: String) {
-        this.nonWordBoundaries.append(nonWordBoundary)
+        this.nonWordBoundaries.add(nonWordBoundary)
     }
 
     public func addKeyword(keyword: String) {
@@ -116,7 +116,7 @@ public class KeywordProcessor {
         let result: HashMap<String, ArrayList<String>> = HashMap<String, ArrayList<String>>();
         let keywords = keywordTrieDict.collectWords(keywordTrieDict.root)
         for (keyword in keywords) {
-            result.put(keyword, keywordTrieDict.getcleanword(keyword))
+            result.add(keyword, keywordTrieDict.getcleanword(keyword))
         }
         return result;
     }
@@ -139,14 +139,14 @@ public class KeywordProcessor {
             if (nonWordBoundaries.contains(ch.toString())) {
                 if (word.size > 0) {
                     if (keywordTrieDict.contain(word)) {
-                        keywordsFound.append(word)
-                        spans.append((start, i - 1))
+                        keywordsFound.add(word)
+                        spans.add((start, i - 1))
                     } else {
                         let fuzzyResults = fuzzySearch(word, maxCost);
                         for ((fuzzyKeyword, fuzzyCleanWords) in fuzzyResults) {
                             if (!keywordsFound.contains(fuzzyKeyword)) {
-                                keywordsFound.append(fuzzyKeyword)
-                                spans.append((start, i - 1))
+                                keywordsFound.add(fuzzyKeyword)
+                                spans.add((start, i - 1))
                             }
                         }
                     }
@@ -163,8 +163,8 @@ public class KeywordProcessor {
         }
 
         if (word.size > 0 && keywordTrieDict.contain(word) && !keywordsFound.contains(word)) {
-            keywordsFound.append(word)
-            spans.append((start, srcLen - 1))
+            keywordsFound.add(word)
+            spans.add((start, srcLen - 1))
         }
         if (keywordsFound.size == 0) {
             return "No keywords found"
@@ -206,16 +206,16 @@ public class KeywordProcessor {
             if (nonWordBoundaries.contains(ch.toString())) {
                 if (word.size > 0) {
                     if (keywordTrieDict.contain(word)) {
-                        keywordsFound.append(word)
-                        spans.append((start, i - 1))
+                        keywordsFound.add(word)
+                        spans.add((start, i - 1))
                         let cleanWordList = keywordTrieDict.getcleanword(word)
-                        clean_words.append(cleanWordList)
+                        clean_words.add(cleanWordList)
                     } else {
                         var fuzzyResults = fuzzySearch(word, maxCost);
                         for ((fuzzyKeyword, fuzzyCleanWords) in fuzzyResults) {
-                            keywordsFound.append(fuzzyKeyword)
-                            spans.append((start, i - 1))
-                            clean_words.append(fuzzyCleanWords)
+                            keywordsFound.add(fuzzyKeyword)
+                            spans.add((start, i - 1))
+                            clean_words.add(fuzzyCleanWords)
                         }
                     }
                     word = ""
@@ -231,16 +231,16 @@ public class KeywordProcessor {
         }
 
         if (keywordTrieDict.contain(word)) {
-            keywordsFound.append(word)
-            spans.append((start, srcLen - 1))
+            keywordsFound.add(word)
+            spans.add((start, srcLen - 1))
             let cleanWordList = keywordTrieDict.getcleanword(word)
-            clean_words.append(cleanWordList)
+            clean_words.add(cleanWordList)
         } else {
             let fuzzyResults = fuzzySearch(word, maxCost)
             for ((fuzzyKeyword, fuzzyCleanWords) in fuzzyResults) {
-                keywordsFound.append(fuzzyKeyword)
-                spans.append((start, srcLen - 1))
-                clean_words.append(fuzzyCleanWords)
+                keywordsFound.add(fuzzyKeyword)
+                spans.add((start, srcLen - 1))
+                clean_words.add(fuzzyCleanWords)
             }
         }
 
@@ -349,7 +349,7 @@ public class KeywordProcessor {
             let distance = levenshteinDistance(src, k)
             if (distance <= maxcost) {
                 let cleanWords = getCleanwords(k)
-                results.put(k, cleanWords)
+                results.add(k, cleanWords)
             }
         }
         return results
